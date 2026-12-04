@@ -413,6 +413,15 @@
          ! to update the star log,
             ! s% need_to_update_history_now = .true.
 
+         ! Force timestep to not go below the vale selected by the user
+         if (s% dt / secyer < s% x_ctrl(25)) then
+            s% force_timestep_years = s% x_ctrl(25)
+            write(*,*) "Force minimum timestep to [yr]:",s% x_ctrl(25)
+         else
+            s% force_timestep_years = -1
+            write(*,*) "Do not force timestep"
+         end if
+
          ! see extras_check_model for information about custom termination codes
          ! by default, indicate where (in the code) MESA terminated
          if (CE_extras_finish_step == terminate) s% termination_code = t_extras_finish_step

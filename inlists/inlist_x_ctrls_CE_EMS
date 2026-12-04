@@ -25,6 +25,7 @@
    x_ctrl(20) = 0.0              ! radial component of the companion's initial velocity [frame of reference of static donnor] (Rsun / yr)
    x_ctrl(21) = 0.0              ! angular component of the companion's velocity [frame of reference of static donnor] (rad / yr)
    x_ctrl(22) = 0.0d0            ! escape velocity factor to remove outer layers, see below documentation on x_logical_ctrl(12)
+   x_ctrl(25) = 1.0d-99          ! Minimum timestep in yr. Force to increase the timestep if its value falls below this number
   ! extra integers
    x_integer_ctrl(1) = 5         ! if 1: Uniform heating of the whole envelope
                                  ! if 2: Heating at the base of the hydrogen envelope
