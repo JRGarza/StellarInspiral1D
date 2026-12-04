@@ -271,23 +271,32 @@
          end if 
 
          ! For diagnostics
-
-         write(*,*) "Final k: ", k_final
-         write(*,*) "Previous Enclosed Mass: ", M_encl/Msun, " Final Enclosed Mass: ", M_final/Msun
-         write(*,*) "Previous Separation = ", CE_companion_position, " Final Separation: ", R_final/Rsun, &
-                     " Stellar Radius: ", s% r(1)/Rsun
-         write(*,*) "Previous Orbital Energy = ", E_init, " Final Orbital Energy: ", E_final
-         write(*,*) "Change in Orbital Energy = ", - s% xtra(1) * s% dt
-         write(*,*) "Total Stellar Energy = ", s% total_energy
-         write(*,*) "Previous Angular momentum = ", J_init, " Final Angular momentum: ", J_final
-         write(*,*) "Relative Velocity: ", v_rel, " Mach Number: ", v_rel_div_csound
-         write(*,*) "Inner accretion Radius: ", R_acc_low/Rsun, " Outer accretion radius: ", R_acc_high/Rsun
-         write(*,*) "Dissipated Energy Rate: ", s% xtra(1), " Dissipated Angular Momentum Rate: ", s% xtra(6)
-         write(*,*) "Disipated rotational energy: ", s% xtra(6)*2.*3.14/AtoP(M_encl, &
-            CE_companion_mass*Msun, CE_companion_position*Rsun), s% xtra(6) * s% omega(k)
+         write(*,*) "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+         write(*,*) "Final k:                     ", k_final
+         write(*,*) "Previous Enclosed Mass:      ", M_encl/Msun, &
+                    " Final Enclosed Mass:   ", M_final/Msun
+         write(*,*) "Previous Separation:         ", CE_companion_position, &
+                    " Final Separation:      ", R_final/Rsun, &
+                    " Stellar Radius:", s% r(1)/Rsun
+         write(*,*) "Previous Orbital Energy:     ", E_init, &
+                    " Final Orbital Energy:  ", E_final
+         write(*,*) "Change in Orbital Energy:    ", - s% xtra(1) * s% dt
+         write(*,*) "Total Stellar Energy:        ", s% total_energy
+         write(*,*) "Previous Angular Momentum:   ", J_init, &
+                    " Final Angular Momentum:", J_final
+         write(*,*) "Relative Velocity:           ", v_rel, &
+                    " Mach Number:           ", v_rel_div_csound
+         write(*,*) "Inner Accretion Radius:      ", R_acc_low/Rsun, &
+                    " Outer Accretion Radius:", R_acc_high/Rsun
+         write(*,*) "Dissipated Energy Rate:      ", s% xtra(1), &
+                    " Dissipated Angular Momentum Rate:", s% xtra(6)
+         write(*,*) "Dissipated Rotational Energy:", &
+                    s% xtra(6)*2.*3.14/AtoP(M_encl, CE_companion_mass*Msun, CE_companion_position*Rsun), &
+                    s% xtra(6) * s% omega(k)
 
          if (s% x_logical_ctrl(7)) then
-             write(*,*) "Drag force magnitude : ", s% xtra(30)
+            write(*,*) " "
+            write(*,*) "Drag force magnitude : ", s% xtra(30)
             write(*,*) "r (Rsun): ", s% xtra(2), " dr/dt (Rsun/yr): ", s% xtra(26), " d2r/dt2 (Rsun/yr^2): ", s% xtra(28)
             write(*,*) "nu (rad): ", s% xtra(25), " dnu/dt (rad/yr): ", s% xtra(27), " d2nu/dt2 (rad/yr^2): ", s% xtra(29)
             write(*,*) "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
